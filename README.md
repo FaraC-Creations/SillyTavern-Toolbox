@@ -16,12 +16,12 @@ Special storytelling prompts behind one button, for SillyTavern. Works best with
 ## Requirements
 
 - SillyTavern 1.19 or newer.
-- The **Extension Framework** extension (`SillyTavern-Framework`), version 2.x. Without it, the Toolbox doesn't start and its settings drawer says what to install.
+- The **[Extension Framework](https://github.com/FaraC-Creations/SillyTavern-Framework)** extension (`SillyTavern-Framework`), version 2.x. Without it, the Toolbox doesn't start and its settings drawer says what to install.
 - Optional: SillyTavern's **Image Generation** extension, for Picture and portraits.
 
 ## Install
 
-1. Install the **Extension Framework** first.
+1. Install the **[Extension Framework](https://github.com/FaraC-Creations/SillyTavern-Framework)** first.
 2. **Extensions → Install extension** → paste the repository URL. Or copy this folder into `data/<user>/extensions/` (current user) or `public/scripts/extensions/third-party/` (all users).
 3. Reload SillyTavern.
 
