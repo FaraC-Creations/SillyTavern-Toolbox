@@ -1,0 +1,1136 @@
+/*
+ * Toolbox styles.
+ * Everything inside .tb-root is sized in em, so --tb-scale scales the whole
+ * interface. Colours come from SillyTavern's theme variables.
+ */
+
+.tb-root {
+    --tb-scale: 1;
+    --tb-accent: var(--SmartThemeQuoteColor, #e18a24);
+    --tb-border: var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.5));
+    --tb-surface: color-mix(in srgb, var(--SmartThemeBlurTintColor, #222) 85%, var(--SmartThemeBodyColor, #fff) 4%);
+    --tb-gap: 0.6em;
+    color: var(--SmartThemeBodyColor);
+    text-align: left;
+    line-height: 1.4;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.tb-shell {
+    font-size: calc(var(--mainFontSize, 15px) * var(--tb-scale));
+}
+
+.tb-root *,
+.tb-root *::before,
+.tb-root *::after {
+    box-sizing: border-box;
+}
+
+/* Our own display rules must never override the hidden attribute. */
+.tb-root [hidden],
+#toolbox_input_button[hidden] {
+    display: none !important;
+}
+
+.tb-root :focus-visible {
+    outline: 2px solid var(--tb-accent);
+    outline-offset: 2px;
+}
+
+.tb-root h3 {
+    margin: 0.3em 0;
+    line-height: 1.2;
+    font-size: 1.15em;
+}
+
+.tb-root input[type="text"],
+.tb-root input[type="number"],
+.tb-root select,
+.tb-root textarea {
+    font-size: 1em;
+    width: 100%;
+    min-height: 2.4em;
+    margin: 0;
+}
+
+.tb-root textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.tb-sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------------------------------------------------------------- buttons -- */
+
+.tb-root .tb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-height: max(44px, 2.6em);
+    min-width: max(44px, 2.6em);
+    padding: 0.35em 0.8em;
+    margin: 0;
+    font-size: 1em;
+    line-height: 1.15;
+    white-space: normal;
+    text-align: center;
+    width: auto;
+}
+
+.tb-root .tb-btn--icon {
+    padding: 0.35em;
+}
+
+.tb-root .tb-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+}
+
+.tb-root .tb-btn--primary {
+    border-color: var(--tb-accent);
+    background-color: color-mix(in srgb, var(--tb-accent) 30%, transparent);
+    font-weight: 600;
+}
+
+.tb-root .tb-btn--danger {
+    border-color: color-mix(in srgb, #d33 70%, var(--tb-border));
+}
+
+.tb-button-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-top: 0.6em;
+}
+
+/* ------------------------------------------------------------------ shell -- */
+
+.tb-dialog .popup-content {
+    padding-top: 0;
+}
+
+.tb-shell {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--tb-gap);
+}
+
+.tb-shell-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 0.3em 0.2em 0.5em;
+    background: var(--SmartThemeBlurTintColor);
+    border-bottom: 1px solid var(--tb-border);
+}
+
+.tb-root .tb-shell-title {
+    font-size: 1.35em;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.tb-scale {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+}
+
+.tb-scale-value {
+    min-width: 3.2em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* -------------------------------------------------------------- tool grid -- */
+
+.tb-tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9em, 1fr));
+    gap: 0.6em;
+}
+
+.tb-root .tb-btn--tool {
+    flex-direction: column;
+    gap: 0.3em;
+    min-height: 6.5em;
+    padding: 0.7em 0.6em;
+    border-radius: 0.7em;
+}
+
+.tb-root .tb-btn--tool i {
+    font-size: 1.9em;
+    color: var(--tb-accent);
+}
+
+.tb-tool-name {
+    font-weight: 700;
+    font-size: 1.05em;
+}
+
+.tb-tool-summary {
+    font-size: 0.85em;
+    opacity: 0.75;
+}
+
+.tb-root .tb-btn--tool[aria-pressed="true"] {
+    border-color: var(--tb-accent);
+    background-color: color-mix(in srgb, var(--tb-accent) 25%, transparent);
+    box-shadow: inset 0 0 0 1px var(--tb-accent);
+}
+
+/* Once a tool is open, the grid shrinks to a compact row of buttons. */
+.tb-has-tool .tb-tool-grid {
+    grid-template-columns: repeat(auto-fill, minmax(7.5em, 1fr));
+    gap: 0.4em;
+}
+
+.tb-has-tool .tb-btn--tool {
+    min-height: max(44px, 2.8em);
+    flex-direction: row;
+    padding: 0.35em 0.6em;
+}
+
+.tb-has-tool .tb-btn--tool i {
+    font-size: 1.2em;
+}
+
+.tb-has-tool .tb-tool-summary {
+    display: none;
+}
+
+/* ----------------------------------------------------------------- detail -- */
+
+.tb-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    padding: 0.6em 0.8em 0.8em;
+    border: 1px solid var(--tb-border);
+    border-radius: 0.6em;
+    background: var(--tb-surface);
+    scroll-margin-top: 4.5em; /* stay clear of the sticky header */
+}
+
+@keyframes tb-reveal {
+    from { opacity: 0; transform: translateY(-0.4em); }
+    to { opacity: 1; transform: none; }
+}
+
+.tb-gen-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
+.tb-gen-title i {
+    color: var(--tb-accent);
+}
+
+.tb-description {
+    margin: 0 0 0.3em;
+}
+
+.tb-badge {
+    display: inline-block;
+    font-size: 0.75em;
+    font-weight: 600;
+    padding: 0.1em 0.55em;
+    border: 1px solid var(--tb-accent);
+    border-radius: 1em;
+    white-space: nowrap;
+}
+
+/* ------------------------------------------------------- fields/sections -- */
+
+.tb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+    margin: 0.35em 0;
+    min-width: 0;
+}
+
+.tb-field > label {
+    font-weight: 600;
+}
+
+.tb-request input {
+    font-size: 1.05em;
+}
+
+.tb-required {
+    color: var(--tb-accent);
+}
+
+.tb-inline-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11em, 1fr));
+    gap: 0 0.8em;
+}
+
+.tb-hint {
+    display: block;
+    opacity: 0.75;
+    font-size: 0.9em;
+    font-weight: normal;
+}
+
+.tb-warning {
+    color: var(--warning, #e8a33d);
+    opacity: 1;
+}
+
+.tb-notice {
+    margin: 0.2em 0;
+    padding: 0.5em 0.7em;
+    border-left: 3px solid var(--tb-accent);
+    background: color-mix(in srgb, var(--tb-accent) 12%, transparent);
+    border-radius: 0.3em;
+}
+
+.tb-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1em;
+}
+
+.tb-root .tb-check {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2.2em;
+    margin: 0.1em 0;
+    cursor: pointer;
+}
+
+.tb-root .tb-check input[type="checkbox"] {
+    width: 1.2em;
+    height: 1.2em;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.tb-root .tb-check .tb-hint {
+    flex-basis: 100%;
+    padding-left: 1.6em;
+}
+
+.tb-section {
+    border: 1px solid var(--tb-border);
+    border-radius: 0.5em;
+    padding: 0.2em 0.7em;
+    margin-top: 0.4em;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 3%, transparent);
+}
+
+.tb-section > summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0.45em 0;
+    min-height: 2.2em;
+    list-style-position: inside;
+}
+
+.tb-section-body {
+    padding-bottom: 0.5em;
+}
+
+.tb-subhead {
+    font-weight: 600;
+    margin-top: 0.6em;
+}
+
+.tb-prompt-area {
+    font-family: var(--monoFontFamily, monospace);
+    font-size: 0.9em !important;
+    min-height: 8em;
+}
+
+.tb-template-area {
+    min-height: 5em;
+}
+
+.tb-legend {
+    margin: 0.3em 0;
+    padding-left: 1.2em;
+}
+
+.tb-legend li {
+    margin: 0.2em 0;
+}
+
+.tb-legend code {
+    font-family: var(--monoFontFamily, monospace);
+    color: var(--tb-accent);
+}
+
+/* ---------------------------------------------------------------- results -- */
+
+.tb-status {
+    margin: 0.3em 0 0;
+    min-height: 1.4em;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+}
+
+.tb-status:empty {
+    min-height: 0;
+    margin: 0;
+}
+
+.tb-status[data-type="error"] { color: var(--fullred, #e55); }
+.tb-status[data-type="warn"] { color: var(--warning, #e8a33d); }
+.tb-status[data-type="ok"] i { color: var(--tb-accent); }
+
+.tb-results:empty {
+    display: none;
+}
+
+.tb-choices {
+    list-style: none;
+    margin: 0.3em 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45em;
+}
+
+.tb-choice-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.5em;
+    min-width: 0;
+}
+
+.tb-choice-num {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9em;
+    height: 1.9em;
+    margin-top: 0.35em;
+    border-radius: 50%;
+    font-weight: 700;
+    background: color-mix(in srgb, var(--tb-accent) 30%, transparent);
+    cursor: text;
+}
+
+.tb-root textarea.tb-choice-edit {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 2.6em;
+    resize: none;
+    overflow: hidden;
+    field-sizing: content;
+    line-height: 1.35;
+    padding: 0.45em 0.6em;
+}
+
+.tb-root .tb-choice-post {
+    min-width: max(44px, 2.6em);
+    padding-inline: 0.6em;
+    white-space: nowrap;
+}
+
+/* Narrow pop-ups: icon-only post button to leave room for the text. */
+@container (max-width: 26em) {
+    .tb-choice-post-label {
+        display: none;
+    }
+}
+
+.tb-mini {
+    min-width: 0;
+}
+
+.tb-output {
+    min-height: 10em;
+    margin-top: 0.3em !important;
+}
+
+.tb-item-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 22em;
+    overflow-y: auto;
+    padding: 0.6em;
+    margin: 0.4em 0 0;
+    border-radius: 0.4em;
+    border: 1px solid var(--tb-border);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 5%, transparent);
+}
+
+.tb-empty {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+/* --------------------------------------------------------------- settings -- */
+
+.tb-settings .stf-drawer-content > * {
+    margin-bottom: 0.3em;
+}
+
+.tb-settings .inline-drawer-header b {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+}
+
+.tb-settings-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+}
+
+.tb-settings .tb-btn {
+    min-height: 2.4em;
+    width: auto;
+}
+
+.tb-scale-label {
+    display: flex;
+    justify-content: space-between;
+}
+
+.tb-scale-readout {
+    font-variant-numeric: tabular-nums;
+    font-weight: normal;
+}
+
+.tb-range {
+    width: 100%;
+    min-height: 2em;
+    accent-color: var(--tb-accent);
+}
+
+.tb-tool-toggles .tb-check i {
+    width: 1.3em;
+    text-align: center;
+    color: var(--tb-accent);
+}
+
+/* ------------------------------------------------------- input bar button -- */
+
+/* In the Extension Framework's slot right of the wand (decision D41). */
+
+#toolbox_input_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+#toolbox_input_button:hover,
+#toolbox_input_button:focus-visible {
+    opacity: 1;
+}
+
+/* ------------------------------------------------------------ responsive -- */
+
+@container (max-width: 34em) {
+    .tb-tool-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tb-has-tool .tb-tool-grid {
+        grid-template-columns: repeat(auto-fill, minmax(6.5em, 1fr));
+    }
+}
+
+/* Small screens: full-width action buttons, roomier touch targets. */
+@media (max-width: 600px) {
+    .tb-actions .tb-btn,
+    .tb-results .tb-button-bar .tb-btn--primary {
+        flex: 1 1 100%;
+    }
+
+    .tb-detail {
+        padding: 0.5em 0.6em 0.7em;
+    }
+
+    .tb-inline-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tb-root *,
+    .tb-root *::before,
+    .tb-root *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ------------------------------------------------------------- top bar -- */
+
+/* Windows are the Extension Framework's: they move by the header bar at their top. */
+.tb-topbar .tb-shell-header {
+    position: static;
+    margin: 0;
+    background: transparent;
+    border-bottom: none;
+}
+
+.tb-topbar > .stf-dialog-header {
+    padding: 0.45em 0.9em;
+}
+
+.tb-topbar .tb-gen-title,
+.tb-topbar .tb-shell-title,
+.tb-topbar .tb-quick-title {
+    margin: 0;
+}
+
+/* ------------------------------------------------------------- quick bar -- */
+
+#toolbox_input_button {
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
+.tb-quickbar {
+    position: fixed;
+    z-index: 30000;
+    width: auto;
+    max-width: calc(100vw - 8px);
+    /* Transparent bridge between the bar and the button, so moving the pointer up never closes it. */
+    padding-bottom: 8px;
+    font-size: calc(var(--mainFontSize, 15px) * var(--tb-scale));
+}
+
+.tb-quickbar-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em;
+    padding: 0.35em;
+    border: 1px solid var(--tb-border);
+    border-radius: 0.7em;
+    background-color: var(--SmartThemeBlurTintColor, #222);
+    backdrop-filter: blur(var(--SmartThemeBlurStrength, 10px));
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.tb-quick-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    min-width: max(44px, 4.2em);
+    min-height: max(44px, 3.4em);
+    padding: 0.35em 0.5em;
+    margin: 0;
+    border: 1px solid var(--tb-border);
+    border-radius: 0.5em;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 6%, transparent);
+    color: var(--SmartThemeBodyColor);
+    font-size: 0.85em;
+    line-height: 1.1;
+    cursor: pointer;
+}
+
+.tb-quick-btn i {
+    font-size: 1.35em;
+    color: var(--tb-accent);
+}
+
+.tb-quick-btn:hover,
+.tb-quick-btn:focus-visible {
+    border-color: var(--tb-accent);
+    background: color-mix(in srgb, var(--tb-accent) 22%, transparent);
+}
+
+.tb-quick-label {
+    white-space: nowrap;
+}
+
+.tb-quickbar.tb-quickbar--below {
+    padding-bottom: 0;
+    padding-top: 8px;
+}
+
+@keyframes tb-quick-in {
+    from { opacity: 0; transform: translateY(0.3em); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tb-quickbar {
+        animation: none;
+    }
+}
+
+/* ---------------------------------------------------- 1.3: new controls -- */
+
+/* "+ Custom tool": a lighter grey so it stands apart from the tools. */
+.tb-root .tb-btn--add {
+    background-color: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 22%, var(--SmartThemeBlurTintColor, #222));
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 45%, transparent);
+}
+
+.tb-root .tb-btn--add i {
+    color: var(--SmartThemeBodyColor);
+}
+
+.tb-root .tb-btn--add:hover {
+    background-color: color-mix(in srgb, var(--SmartThemeBodyColor, #ddd) 30%, var(--SmartThemeBlurTintColor, #222));
+}
+
+.tb-detail-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4em;
+}
+
+.tb-custom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+}
+
+.tb-check-group--titled {
+    margin-top: 0.3em;
+}
+
+.tb-check-group--titled .tb-subhead {
+    margin-top: 0.2em;
+}
+
+/* Review pop-ups (Lore, Character) */
+.tb-review .tb-output {
+    min-height: 8em;
+}
+
+.tb-review .tb-status:empty {
+    display: none;
+}
+
+/* ------------------------------------------------- custom tool editor -- */
+
+.tb-ct-editor .tb-subhead {
+    margin-top: 0.9em;
+    padding-top: 0.5em;
+    border-top: 1px solid var(--tb-border);
+}
+
+.tb-ct-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.tb-ct-icon-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 2.4em;
+    height: 2.4em;
+    border: 1px solid var(--tb-accent);
+    border-radius: 0.5em;
+    font-size: 1.1em;
+    color: var(--tb-accent);
+}
+
+.tb-ct-icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.6em, 1fr));
+    gap: 0.3em;
+    margin-top: 0.4em;
+}
+
+.tb-ct-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: max(40px, 2.6em);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--tb-border);
+    border-radius: 0.4em;
+    background: transparent;
+    color: var(--SmartThemeBodyColor);
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.tb-ct-icon[aria-checked="true"] {
+    border-color: var(--tb-accent);
+    background: color-mix(in srgb, var(--tb-accent) 28%, transparent);
+    color: var(--tb-accent);
+}
+
+.tb-ct-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em;
+    margin: 0.2em 0 0.3em;
+}
+
+.tb-ct-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+    margin: 0;
+    padding: 0.25em 0.55em;
+    border: 1px solid var(--tb-border);
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #fff) 5%, transparent);
+    color: var(--SmartThemeBodyColor);
+    font-size: 0.85em;
+    cursor: pointer;
+}
+
+.tb-ct-chip code {
+    font-family: var(--monoFontFamily, monospace);
+    color: var(--tb-accent);
+    border: none;
+    background: none;
+    padding: 0;
+}
+
+.tb-ct-chip:hover,
+.tb-ct-chip:focus-visible {
+    border-color: var(--tb-accent);
+}
+
+.tb-ct-dropdown {
+    margin: 0.5em 0;
+    padding: 0.4em 0.7em 0.6em;
+    border: 1px solid var(--tb-border);
+    border-radius: 0.5em;
+}
+
+.tb-ct-dropdown legend {
+    padding: 0 0.3em;
+    font-weight: 600;
+}
+
+.tb-ct-dropdown .tb-subhead {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0.4em;
+}
+
+.tb-ct-option {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+    gap: 0.4em;
+    align-items: center;
+    margin: 0.3em 0;
+}
+
+.tb-ct-id {
+    font-family: var(--monoFontFamily, monospace);
+}
+
+@container (max-width: 34em) {
+    .tb-ct-option {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .tb-ct-option input:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+/* Must beat ".tb-root .tb-check { display: flex !important }" so hidden options really hide. */
+.tb-root .tb-check[hidden],
+.tb-root .tb-field[hidden] {
+    display: none !important;
+}
+
+/* ---------------------------------------------------- 1.4: streaming etc -- */
+
+/* Text that is still being written */
+.tb-root .tb-live {
+    min-height: 3em;
+    border-style: dashed;
+}
+
+.tb-root .tb-live::after {
+    content: '▍';
+    margin-left: 1px;
+    color: var(--tb-accent);
+    animation: tb-caret 1s steps(2, start) infinite;
+}
+
+@keyframes tb-caret {
+    to { visibility: hidden; }
+}
+
+/* Context: the Extension Framework's panel, with "Use the default" under it. */
+.tb-context {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4em;
+}
+
+.tb-context > .stf-context-wrap {
+    align-self: stretch;
+}
+
+/* Picture */
+.tb-picture-preview {
+    display: block;
+    max-width: 100%;
+    max-height: 60vh;
+    margin: 0.6em auto 0;
+    border-radius: 0.5em;
+    border: 1px solid var(--tb-border);
+}
+
+.tb-picture-file {
+    margin-top: 0.5em;
+}
+
+.tb-picture-path {
+    display: block;
+    overflow-wrap: anywhere;
+    margin: 0.2em 0;
+    font-family: var(--monoFontFamily, monospace);
+}
+
+/* Review / Close immediately: small and on one line, out of the way. */
+.tb-root .tb-run-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2em 1.2em;
+    font-size: 0.65em;
+    opacity: 0.85;
+    margin: 0 0 0.3em;
+}
+.tb-root .tb-run-options .tb-check {
+    min-height: 0;
+    margin: 0;
+    gap: 0.35em;
+}
+.tb-root .tb-run-options .tb-check input[type="checkbox"] {
+    width: 1.1em;
+    height: 1.1em;
+}
+.tb-root .tb-run-options:hover,
+.tb-root .tb-run-options:focus-within {
+    opacity: 1;
+}
+
+/* Big buttons that start a tool directly: a small button opens the full panel. */
+.tb-tool-cell {
+    position: relative;
+    display: flex;
+}
+.tb-tool-cell > .tb-btn--tool {
+    flex: 1 1 auto;
+    width: 100%;
+    margin: 0;
+}
+.tb-root .tb-tool-settings {
+    position: absolute;
+    top: 0.25em;
+    right: 0.25em;
+    width: 1.9em;
+    height: 1.9em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 0.4em;
+    background: transparent;
+    color: inherit;
+    opacity: 0.6;
+    cursor: pointer;
+    font-size: 0.85em;
+}
+.tb-root .tb-tool-settings:hover,
+.tb-root .tb-tool-settings:focus-visible,
+.tb-root .tb-tool-settings[aria-pressed="true"] {
+    opacity: 1;
+    border-color: var(--tb-border);
+    background-color: color-mix(in srgb, var(--tb-accent) 20%, transparent);
+}
+.tb-has-tool .tb-tool-settings {
+    top: 50%;
+    transform: translateY(-50%);
+}
+.tb-has-tool .tb-tool-cell > .tb-btn--tool {
+    padding-right: 2.2em;
+}
+
+/* Quick pop-up: small, only the essentials. */
+.tb-quick {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    min-width: min(26em, 85vw);
+    text-align: left;
+}
+.tb-quick-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+}
+.tb-quick-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    margin: 0;
+    font-size: 1.15em;
+}
+.tb-quick-title i {
+    color: var(--tb-accent);
+}
+.tb-root .tb-quick-more {
+    opacity: 0.65;
+}
+.tb-root .tb-quick-more:hover,
+.tb-root .tb-quick-more:focus-visible {
+    opacity: 1;
+}
+.tb-quick-options:empty,
+.tb-quick .tb-checks:empty {
+    display: none;
+}
+
+/* Settings: interfaces */
+.tb-interface-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+.tb-interface-grid .tb-field--inline select {
+    min-width: 10em;
+}
+.tb-root .tb-quick-more { padding: 0.3em 0.55em; margin: 0; }
+
+/* Picture: prompt, picture and Post in the full Toolbox. */
+.tb-picture-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    margin-top: 0.4em;
+}
+.tb-picture-workspace[hidden] {
+    display: none;
+}
+.tb-picture-workspace .tb-field-label {
+    font-weight: 600;
+}
+.tb-picture-workspace .tb-picture-preview {
+    align-self: center;
+    max-width: 100%;
+    max-height: 60vh;
+    border-radius: 0.5em;
+}
+.tb-picture-workspace .tb-status:empty {
+    display: none;
+}
+
+/*
+ * Redraw cap: nothing the Toolbox shows changes more than 10 times a second, because
+ * every redraw re-blurs the background in themes that use blur, which can load the GPU.
+ * Streamed text is limited in code (generate.js throttle); the busy spinner turns in
+ * 8 steps a second instead of smoothly; panels and the quick bar appear without animating.
+ */
+.tb-root .fa-spin,
+#toolbox_quickbar .fa-spin,
+.tb-status .fa-spin {
+    animation-duration: 1s !important;
+    animation-timing-function: steps(8, end) !important;
+}
+
+/* A tool's Continues field: hidden while the tool's reasoning is off. */
+.tb-field[hidden] {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------ Tool Responses -- */
+
+.tb-tr-intro {
+    display: flex;
+    gap: calc(10px * var(--tb-scale, 1));
+    align-items: center;
+}
+.tb-tr-avatar {
+    width: calc(48px * var(--tb-scale, 1));
+    height: calc(48px * var(--tb-scale, 1));
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+}
+.tb-tr-intro .tb-hint {
+    margin: 0;
+}
+.tb-root .tb-tr-on {
+    font-weight: 600;
+}
+.tb-tr-note,
+.tb-choice-note {
+    margin: 0;
+}
+.tb-tr-context {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(6px * var(--tb-scale, 1));
+}
+.tb-tr-context .tb-btn {
+    margin-left: auto;
+}
+.tb-tr-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.tb-tr-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.tb-tr-row > .tb-check {
+    flex: 1;
+    min-width: 0;
+}
+.tb-tr-name {
+    font-weight: 600;
+}
+.tb-tr-section > .tb-field {
+    margin-top: 6px;
+}
